@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17130f">
+<meta name="description" content="Warkop Kampus Simulator — kuliah siang, jaga warkop malam, bangun usaha dari nol.">
+<title>Warkop Kampus Simulator</title>
+<style>
+:root{--bg:#17130f;--panel:#241d17;--panel2:#30251c;--line:#624a34;--text:#f5ead7;--muted:#bea98d;--gold:#f3c66b;--green:#a8d68d;--red:#ed8b78;--blue:#91c9df;--purple:#c3a8e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:12px 10px 30px;background:radial-gradient(circle at top,#48321f 0,#17130f 52%);color:var(--text);font-family:ui-monospace,Consolas,monospace}.app{width:min(100%,720px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 13px}.brand{margin:0;color:var(--gold);font-size:clamp(20px,5vw,28px);letter-spacing:1px;text-shadow:2px 2px #583a1b}.top-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.btn,.action,.small-btn{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}.btn{border:1px solid #806344;border-radius:7px;background:#473522;color:var(--text);padding:9px 10px;font-size:10px}.btn.primary{background:var(--gold);color:#27190d;border-color:#a77a3d}.btn:disabled,.action:disabled,.small-btn:disabled{opacity:.4;cursor:not-allowed}.card{background:linear-gradient(180deg,#2b2119,#241c16);border:2px solid var(--line);border-radius:10px;padding:13px;margin-bottom:11px;box-shadow:0 4px 0 #0c0907}.hero{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center}.avatar{display:grid;place-items:center;aspect-ratio:1;border:2px solid #8c6c49;border-radius:8px;background:#594128;font-size:42px}.eyebrow{font-size:9px;color:var(--muted);letter-spacing:1px}.player{margin:4px 0;color:var(--gold);font-size:18px}.muted{color:var(--muted);font-size:10px;line-height:1.6}.line{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:var(--muted);font-size:10px}.line b{color:var(--text)}.title{margin:0 0 11px;font-size:12px;color:var(--gold);letter-spacing:.5px}.statusgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-bottom:5px}.stathead b{color:var(--text)}.bar{height:8px;background:#110e0b;border:1px solid #6b523a;border-radius:5px;overflow:hidden}.fill{height:100%;width:50%;background:var(--green);transition:width .2s}.fill.energy{background:var(--gold)}.fill.focus{background:var(--blue)}.fill.mood{background:var(--purple)}.statsummary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.metric{background:#18130f;border:1px solid #5d4631;border-radius:7px;padding:9px}.metric small{display:block;color:var(--muted);font-size:9px}.metric b{display:block;color:var(--gold);font-size:14px;margin-top:4px;overflow-wrap:anywhere}.story{font-size:11px;line-height:1.65;color:#e9d9c2}.story strong{color:var(--gold)}.timeline{display:grid;grid-template-columns:1fr 1fr;gap:7px}.timebox{border:1px solid #5f4934;border-radius:7px;background:#1b1510;padding:9px}.timebox small{display:block;color:var(--muted);font-size:9px}.timebox b{display:block;margin-top:4px;font-size:12px}.weather{display:flex;align-items:center;justify-content:space-between;gap:10px}.weather-tag{padding:7px 9px;border-radius:6px;background:#463520;color:var(--gold);font-size:11px;font-weight:bold}.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action{min-height:76px;text-align:left;padding:10px;border:1px solid #806344;border-radius:7px;background:linear-gradient(180deg,#523b27,#39291c);color:var(--text);box-shadow:0 3px 0 #130e0a}.action:active,.btn:active,.small-btn:active{transform:translateY(2px)}.action .ico{display:block;font-size:20px;margin-bottom:5px}.action strong{display:block;font-size:11px}.action small{display:block;color:#d0bda3;font-size:9px;line-height:1.4;margin-top:4px}.wide{grid-column:1/-1}.menu-list{display:grid;gap:7px}.menu-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:8px;border:1px solid #5c4632;border-radius:6px;background:#1c1611}.menu-row strong{font-size:10px}.menu-row small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.stock{font-size:10px;color:var(--green);white-space:nowrap}.small-btn{padding:7px 8px;border:1px solid #806344;border-radius:5px;background:#473522;color:var(--text);font-size:9px}.small-btn.gold{background:var(--gold);color:#27190d}.shiftbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.clock{font-size:19px;color:var(--gold);font-weight:bold}.log{display:grid;gap:8px;max-height:190px;overflow:auto}.logitem{display:flex;gap:9px;align-items:flex-start;font-size:10px;line-height:1.5}.logicon{display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #705438;border-radius:6px;background:#17110d}.logitem small{display:block;color:#a99173;font-size:8px}.notice{padding:9px;border:1px dashed #8b6b42;border-radius:7px;background:#2b2117;color:#d9c6a7;font-size:9px;line-height:1.55;margin-top:9px}.modal-bg,.setup-bg{position:fixed;inset:0;display:grid;place-items:center;padding:15px;background:#090705eF;z-index:10}.modal-bg[hidden],.setup-bg[hidden]{display:none}.modal,.setup{width:min(100%,440px);max-height:94dvh;overflow:auto;padding:18px;border:2px solid #92704c;border-radius:10px;background:#2a2018;box-shadow:0 15px 45px #000b}.modal{text-align:center}.modal-ico{font-size:38px}.modal h2,.setup h2{color:var(--gold);font-size:18px}.modal p,.setup p{font-size:11px;line-height:1.6;color:#ddcbb2}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.choice{min-height:42px;padding:8px;border:1px solid #846344;border-radius:6px;background:#463321;color:var(--text);font:inherit;font-size:10px;font-weight:bold}.choice.danger{border-color:#a65a4c}.input{width:100%;min-height:43px;padding:10px;border:1px solid #806344;border-radius:6px;background:#17110d;color:var(--text);font:inherit;font-size:12px}.label{display:block;margin:12px 0 6px;color:var(--gold);font-size:10px;font-weight:bold}.avatar-picks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}.avatarpick{aspect-ratio:1;border:1px solid #866744;border-radius:7px;background:#493521;color:white;font-size:26px}.avatarpick.selected{outline:2px solid var(--gold);background:#66502e}.footer{text-align:center;color:var(--muted);font-size:9px;line-height:1.7;margin-top:14px}@media(max-width:390px){.card{padding:10px}.hero{grid-template-columns:62px 1fr;gap:9px}.avatar{font-size:35px}.btn{padding:8px 7px;font-size:9px}.metric b{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1 class="brand">☕ WARKOP KAMPUS</h1>
+    <div class="top-actions">
+      <button class="btn" id="musicBtn">♫ MUSIK OFF</button>
+      <button class="btn" id="profileBtn">KARAKTER</button>
+      <button class="btn" id="shareBtn">↗ SHARE</button>
+    </div>
+  </header>
+
+  <section class="card hero">
+    <div class="avatar" id="avatar">🧑🏻</div>
+    <div>
+      <div class="eyebrow">MAHASISWA • PEJUANG UKT</div>
+      <h2 class="player" id="playerName">Raka</h2>
+      <div class="line"><span>Gender</span><b id="genderText">Laki-laki</b></div>
+      <div class="line"><span>Semester</span><b id="semester">1</b></div>
+      <div class="line"><span>Akademik</span><b id="academic">70 / 100</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="title">📖 CERITA</h3>
+    <div class="story" id="storyText"></div>
+    <div class="notice" id="questText"></div>
+  </section>
+
+  <section class="card">
+    <div class="weather">
+      <div>
+        <div class="eyebrow">KONDISI HARI INI</div>
+        <div class="line" style="justify-content:flex-start"><b id="dayLabel">Hari 1 • Senin</b></div>
+      </div>
+      <span class="weather-tag" id="weatherTag">☀️ Cerah</span>
+    </div>
+    <div class="timeline" style="margin-top:10px">
+      <div class="timebox"><small>JADWAL KULIAH</small><b id="classTime">08.00–14.00</b></div>
+      <div class="timebox"><small>JADWAL WARKOP</small><b id="shopTime">18.00–24.00</b></div>
+      <div class="timebox"><small>JAM SEKARANG</small><b class="clock" id="clock">07.00</b></div>
+      <div class="timebox"><small>TIDUR TARGET</small><b>01.00 malam</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="title">📊 KONDISI KAMU</h3>
+    <div class="statusgrid">
+      <div><div class="stathead"><span>⚡ Energi</span><b id="energyValue">85</b></div><div class="bar"><div class="fill energy" id="energyBar"></div></div></div>
+      <div><div class="stathead"><span>😊 Semangat</span><b id="moodValue">75</b></div><div class="bar"><div class="fill mood" id="moodBar"></div></div></div>
+      <div><div class="stathead"><span>🧠 Akademik</span><b id="academicValue">70</b></div><div class="bar"><div class="fill focus" id="academicBar"></div></div></div>
+      <div><div class="stathead"><span>💪 Kesehatan</span><b id="healthValue">90</b></div><div class="bar"><div class="fill" id="healthBar"></div></div></div>
+    </div>
+  </section>
+
+  <section class="card stats-summary">
+    <div class="statsummary">
+      <div class="metric"><small>💵 UANG</small><b id="cash">Rp350.000</b></div>
+      <div class="metric"><small>🏦 TABUNGAN UKT</small><b id="tuitionSaved">Rp0</b></div>
+      <div class="metric"><small>📒 PIUTANG</small><b id="receivable">Rp0</b></div>
+    </div>
+    <div class="notice" id="tuitionNotice">Target UKT semester: Rp2.500.000. Sisihkan hasil jualan untuk biaya kuliah.</div>
+    <button class="btn primary" id="tuitionBtn" style="width:100%;margin-top:8px">🎓 SISihkan Rp50.000 UNTUK UKT</button>
+  </section>
+
+  <section class="card" id="dayPanel">
+    <h3 class="title" id="phaseTitle">🌅 PAGI — PERSIAPAN KULIAH</h3>
+    <div class="story" id="phaseText">Hari baru dimulai. Siapkan diri untuk kuliah.</div>
+    <div class="action-grid" style="margin-top:10px">
+      <button class="action wide" id="phaseBtn"><span class="ico">🎓</span><strong>Masuk kuliah</strong><small>Hadiri kelas pukul 08.00–14.00</small></button>
+      <button class="action" id="sleepBtn"><span class="ico">🌙</span><strong>Tidur sekarang</strong><small>Akhiri hari dan pulihkan energi.</small></button>
+      <button class="action" id="stayUpBtn"><span class="ico">☕</span><strong>Begadang 1 jam</strong><small>Waktu tidur makin larut.</small></button>
+    </div>
+  </section>
+
+  <section class="card" id="shopPanel">
+    <h3 class="title">🍜 MENU & STOK WARKOP</h3>
+    <div class="muted" id="levelText">Warkop Level 1 / 8</div>
+    <div class="menu-list" id="menuList" style="margin-top:9px"></div>
+    <div class="notice" id="discountNotice">Diskon belanja bahan 10% tersedia setiap hari ke-7, 14, 21, dan seterusnya. Harga jual menu tidak berubah.</div>
+    <div class="action-grid" style="margin-top:10px">
+      <button class="action" id="buyStockBtn"><span class="ico">🛒</span><strong>Belanja stok</strong><small>Tambah 10 porsi per menu.</small></button>
+      <button class="action" id="upgradeBtn"><span class="ico">🔧</span><strong>Upgrade warkop</strong><small id="upgradeCostText">Lihat biaya upgrade.</small></button>
+    </div>
+  </section>
+
+  <section class="card" id="shiftPanel">
+    <h3 class="title">🌃 OPERASIONAL WARKOP</h3>
+    <div class="shiftbar"><div><div class="eyebrow">WAKTU SHIFT</div><div class="clock" id="shiftClock">Belum buka</div></div><span class="weather-tag" id="shiftWeather">☀️ Cerah</span></div>
+    <div class="story" id="shiftText">Selesaikan kuliah dan persiapan sebelum membuka warkop.</div>
+    <button class="btn primary" id="shiftBtn" style="width:100%;margin-top:10px;min-height:46px">BUKA WARKOP</button>
+    <div class="notice" id="shiftReport">Setiap giliran pelayanan mewakili satu jam operasional. Tutup warkop pada pukul 24.00.</div>
+  </section>
+
+  <section class="card">
+    <h3 class="title">📜 RIWAYAT KEJADIAN</h3>
+    <div class="log" id="log"></div>
+  </section>
+  <p class="footer">WARKOP KAMPUS SIMULATOR • DEMO PROTOTIPE<br>Semua progres tersimpan di browser perangkat ini.</p>
+</main>
+
+<div class="setup-bg" id="setupBg" hidden>
+ <section class="setup">
+  <h2 id="setupTitle">Warkop Kampus Simulator</h2>
+  <p id="setupDesc">Kamu adalah mahasiswa yang harus membiayai kuliah sendiri. Malam ini, sebuah warkop kecil menjadi awal perjuanganmu.</p>
+  <label class="label" for="nameInput">NAMA KARAKTER</label>
+  <input class="input" id="nameInput" maxlength="18" placeholder="Nama kamu...">
+  <label class="label" for="genderInput">GENDER</label>
+  <select class="input" id="genderInput"><option value="male">Laki-laki</option><option value="female">Perempuan</option><option value="other">Lainnya</option></select>
+  <label class="label">PILIH AVATAR</label>
+  <div class="avatar-picks" id="avatarPicks"></div>
+  <div class="notice" id="setupError" style="color:#ffc1ae"></div>
+  <button class="btn primary" id="saveProfile" style="width:100%;min-height:45px;margin-top:12px">MULAI CERITA</button>
+ </section>
+</div>
+
+<div class="modal-bg" id="modalBg" hidden>
+ <section class="modal">
+  <div class="modal-ico" id="modalIcon">☕</div>
+  <h2 id="modalTitle">Kejadian!</h2>
+  <p id="modalText"></p>
+  <div class="choices" id="modalChoices"></div>
+ </section>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+// =====================================================
+// 1. DATA GAME, MENU, HARGA, UPGRADE
+// =====================================================
+const SAVE_KEY = 'warkopKampusSave_v1';
+const DAYS = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const MENU = [
+ {id:'kopi',name:'Kopi Hitam',emoji:'☕',level:1,price:6000,cost:2500,stock:0},
+ {id:'teh',name:'Teh Manis',emoji:'🫖',level:1,price:5000,cost:1800,stock:0},
+ {id:'mie',name:'Mi Instan',emoji:'🍜',level:2,price:10000,cost:5200,stock:0},
+ {id:'roti',name:'Roti Bakar',emoji:'🍞',level:3,price:12000,cost:5600,stock:0},
+ {id:'kopisusu',name:'Kopi Susu',emoji:'🥛',level:4,price:12000,cost:5200,stock:0},
+ {id:'gorengan',name:'Pisang & Gorengan',emoji:'🍌',level:5,price:7000,cost:3000,stock:0},
+ {id:'nasikucing',name:'Nasi Kucing',emoji:'🍙',level:6,price:9000,cost:4300,stock:0},
+ {id:'esaren',name:'Es Kopi Gula Aren',emoji:'🧋',level:7,price:16000,cost:7000,stock:0},
+ {id:'nasgor',name:'Nasi Goreng Warkop',emoji:'🍳',level:8,price:20000,cost:9500,stock:0}
+];
+const UPGRADE_COST = {2:250000,3:400000,4:650000,5:900000,6:1300000,7:1800000,8:2500000};
+const BASE = {
+ profileCreated:false,name:'',gender:'male',avatar:'🧑🏻',
+ day:1,cash:350000,tuitionSaved:0,tuitionTarget:2500000,tuitionPaid:false,
+ energy:85,mood:75,academic:70,health:90,semester:1,
+ level:1,stock:{kopi:12,teh:12,mie:0,roti:0,kopisusu:0,gorengan:0,nasikucing:0,esaren:0,nasgor:0},
+ receivable:0,nightHour:1,phase:'morning',attendedClass:false,lateClass:false,sleepLate:false,
+ weather:'cerah',shiftHour:0,shiftCustomers:0,shiftRevenue:0,shiftProfit:0,shiftOpen:false,
+ totalRevenue:0,totalCustomers:0,log:[],storyFlags:[],lastEvent:'',gameOver:false
+};
+let game = load();
+let selectedAvatar = '🧑🏻';
+let audio = null, master = null, musicOn = false, musicTimer = null, musicIndex = 0;
+const $ = id => document.getElementById(id);
+const fmt = n => 'Rp' + Math.max(0,Math.floor(n)).toLocaleString('id-ID');
+const cap = n => Math.max(0,Math.min(100,Math.round(n)));
+const isWeekend = () => ((game.day-1)%7)>=5;
+const openHour = () => isWeekend()?15:18;
+const weatherInfo = {
+ cerah:{label:'☀️ CERAH',customers:1,spend:1},
+ mendung:{label:'⛅ MENDUNG',customers:.86,spend:1.08},
+ hujan:{label:'🌧️ HUJAN',customers:.62,spend:1.38}
+};
+function load(){
+ try{
+  const old=JSON.parse(localStorage.getItem(SAVE_KEY));
+  if(!old)return {...BASE,stock:{...BASE.stock},log:[]};
+  return {...BASE,...old,stock:{...BASE.stock,...(old.stock||{})},log:Array.isArray(old.log)?old.log:[],storyFlags:Array.isArray(old.storyFlags)?old.storyFlags:[]};
+ }catch(e){return {...BASE,stock:{...BASE.stock},log:[]};}
+}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(game));}catch(e){console.warn('Save gagal',e);}}
+function addLog(icon,text){game.log.unshift({icon,text,day:game.day});game.log=game.log.slice(0,30);renderLog();}
+function renderLog(){const el=$('log');el.replaceChildren();if(!game.log.length){el.textContent='Belum ada kejadian.';return;}game.log.forEach(item=>{const row=document.createElement('div');row.className='logitem';const ico=document.createElement('span');ico.className='logicon';ico.textContent=item.icon;const body=document.createElement('span');const small=document.createElement('small');small.textContent='HARI '+item.day;const text=document.createElement('span');text.textContent=item.text;body.append(small,text);row.append(ico,body);el.append(row);});}
+function story(){
+ if(game.day===1)return `${game.name} baru saja memulai semester baru. Uang tabungan hampir habis, sementara tagihan UKT sebesar <strong>${fmt(game.tuitionTarget)}</strong> harus dikumpulkan. Seorang kerabat menawarkan warkop kecil untuk kamu kelola. Kuliah tetap jalan, warkop harus bertahan. Ini bukan perjalanan mudah.`;
+ if(game.tuitionPaid)return `UKT sudah lunas. Tapi perjuangan belum selesai. ${game.name} ingin membuat warkop kecil ini menjadi tempat nongkrong paling ramai di sekitar kampus.`;
+ if(game.day>=25)return `Akhir bulan semakin dekat. ${game.name} harus mengejar target UKT sambil menjaga stok dan membayar biaya operasional warkop.`;
+ if(game.level>=5)return `Warkop mulai dikenal mahasiswa. Menu semakin lengkap, pelanggan makin beragam, dan tanggung jawabmu ikut bertambah.`;
+ return `${game.name} menjalani dua kehidupan: mahasiswa di siang hari dan penjaga warkop di malam hari. Setiap rupiah dan setiap keputusan menentukan masa depan kuliahmu.`;
+}
+function renderMenus(){const el=$('menuList');el.replaceChildren();MENU.filter(m=>m.level<=game.level).forEach(m=>{const row=document.createElement('div');row.className='menu-row';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=m.emoji+' '+m.name;const sub=document.createElement('small');sub.textContent='Harga jual '+fmt(m.price)+' • modal stok '+fmt(m.cost);info.append(name,sub);const stock=document.createElement('span');stock.className='stock';stock.textContent='Stok: '+(game.stock[m.id]||0);const buy=document.createElement('button');buy.className='small-btn';buy.textContent='+10';buy.disabled=game.phase==='shift'||game.phase==='morning'&& !isWeekend()&& !game.attendedClass;buy.addEventListener('click',()=>buyStock(m.id));row.append(info,stock,buy);el.append(row);});}
+function render(){
+ $('playerName').textContent=game.name||'Mahasiswa';$('avatar').textContent=game.avatar;$('genderText').textContent=({male:'Laki-laki',female:'Perempuan',other:'Lainnya'})[game.gender]||'Lainnya';
+ $('semester').textContent=game.semester;$('academic').textContent=game.academic+' / 100';
+ $('dayLabel').textContent=`Hari ${game.day} • ${DAYS[(game.day-1)%7]}`;
+ $('weatherTag').textContent=weatherInfo[game.weather].label;$('shiftWeather').textContent=weatherInfo[game.weather].label;
+ $('energyValue').textContent=game.energy;$('energyBar').style.width=game.energy+'%';$('moodValue').textContent=game.mood;$('moodBar').style.width=game.mood+'%';$('academicValue').textContent=game.academic;$('academicBar').style.width=game.academic+'%';$('healthValue').textContent=game.health;$('healthBar').style.width=game.health+'%';
+ $('cash').textContent=fmt(game.cash);$('tuitionSaved').textContent=fmt(game.tuitionSaved);$('receivable').textContent=fmt(game.receivable);
+ $('tuitionNotice').textContent=game.tuitionPaid?'🎓 UKT semester ini sudah lunas!':`Target UKT: ${fmt(game.tuitionTarget)}. Terkumpul ${fmt(game.tuitionSaved)}. Kamu bisa menyisihkan uang lewat tombol tabungan UKT setelah shift.`;
+ $('storyText').textContent=story();$('questText').textContent=game.tuitionPaid?'MISI UTAMA: pertahankan usaha dan capai Warkop Level 8.':`MISI UTAMA: kumpulkan ${fmt(game.tuitionTarget)} untuk UKT. Batas cerita: hari ke-30.`;
+ $('classTime').textContent=isWeekend()?'LIBUR KULIAH':'08.00–14.00';$('shopTime').textContent=(isWeekend()?'15.00':'18.00')+'–24.00';
+ $('clock').textContent=clockText();$('levelText').textContent=`Warkop Level ${game.level} / 8`;
+ $('upgradeCostText').textContent=game.level<8?`Biaya: ${fmt(UPGRADE_COST[game.level+1])}`:'Level maksimal tercapai.';
+ $('upgradeBtn').disabled=game.level>=8||game.cash<UPGRADE_COST[game.level+1]||game.phase==='shift';
+ $('buyStockBtn').disabled=game.phase==='shift';
+ $('discountNotice').textContent=game.day%7===0? '🎉 HARI DISKON MINGGUAN! Semua pembelian stok hari ini diskon 10%. Harga jual menu tetap sama.':'Diskon bahan 10% datang setiap hari ke-7, 14, 21, dan seterusnya. Harga jual menu tidak berubah.';
+ renderMenus();renderPhase();renderShift();renderLog();
+}
+function renderShift(){
+ const phase=game.phase;
+ if(phase==='ready'){
+  $('shiftClock').textContent=String(openHour()).padStart(2,'0')+'.00';
+  $('shiftText').textContent=isWeekend()?'Hari libur! Warkop boleh buka lebih awal mulai pukul 15.00.':'Selesaikan kuliah, cek stok, lalu buka warkop pukul 18.00.';
+  $('shiftBtn').textContent='BUKA WARKOP';
+  $('shiftBtn').disabled=false;
+ }else if(phase==='shift'){
+  $('shiftClock').textContent=String(game.shiftHour).padStart(2,'0')+'.00';
+  $('shiftText').textContent=`Warkop sedang buka. Sudah melayani ${game.shiftCustomers} pelanggan dengan omzet ${fmt(game.shiftRevenue)}. Tekan tombol untuk melayani satu jam berikutnya.`;
+  $('shiftBtn').textContent=game.shiftHour>=23?'LAYANI JAM TERAKHIR':'LAYANI PELANGGAN (1 JAM)';
+  $('shiftBtn').disabled=false;
+ }else if(phase==='after'){
+  $('shiftClock').textContent='24.00';
+  $('shiftText').textContent=`Warkop sudah tutup. Total pelanggan ${game.shiftCustomers}, omzet ${fmt(game.shiftRevenue)}. Kamu bisa tidur atau begadang dulu.`;
+  $('shiftBtn').textContent='LANJUT KE WAKTU MALAM';
+  $('shiftBtn').disabled=false;
+ }else{
+  $('shiftClock').textContent='Belum buka';
+  $('shiftText').textContent='Warkop belum beroperasi. Selesaikan jadwal harian sebelum membuka usaha.';
+  $('shiftBtn').textContent='MENUNGGU JAM BUKA';
+  $('shiftBtn').disabled=true;
+ }
+ $('shiftWeather').textContent=weatherInfo[game.weather].label;
+}
+
+function clockText(){if(game.phase==='morning')return isWeekend()?'10.00':'07.00';if(game.phase==='class')return game.lateClass?'14.30':'14.00';if(game.phase==='ready')return (openHour()+'.00');if(game.phase==='shift')return String(game.shiftHour).padStart(2,'0')+'.00';if(game.phase==='after')return '24.00';if(game.phase==='night')return String(game.nightHour).padStart(2,'0')+'.00';return '--:--';}
+
+// =====================================================
+// 2. ALUR HARI, KULIAH, BEGADANG, DAN TIDUR
+// =====================================================
+function renderPhase(){
+ const p=game.phase;let title='',text='',label='',detail='',disabled=false;
+ if(p==='morning'){
+  title=isWeekend()?'🌤️ HARI LIBUR':'🎓 PAGI — JADWAL KULIAH';
+  text=isWeekend()?'Sabtu/Minggu tidak ada kuliah. Kamu bisa menyiapkan warkop dan buka lebih awal pukul 15.00.':'Kelas dimulai pukul 08.00. Jangan sampai terlambat. Setelah kelas selesai pukul 14.00, siapkan warkop untuk buka pukul 18.00.';
+  label=isWeekend()?'Persiapan hari libur':'Ikuti kuliah 08.00–14.00';detail=isWeekend()?'Waktu bebas sampai warkop buka pukul 15.00.':'Hadir di kelas dan tingkatkan akademik.';
+  $('phaseBtn').disabled=false;$('sleepBtn').disabled=false;$('stayUpBtn').disabled=true;
+ }else if(p==='ready'){
+  title='🧹 PERSIAPAN WARKOP';text=`Warkop siap dibuka pukul ${openHour()}. Cek stok, belanja bahan, atau langsung mulai shift.`;
+  label='Mulai buka warkop';detail='Mulai melayani pelanggan selama satu jam.';$('phaseBtn').disabled=false;$('sleepBtn').disabled=false;$('stayUpBtn').disabled=true;
+ }else if(p==='shift'){
+  title='🍜 WARKOP SEDANG BUKA';text='Layani pelanggan satu jam setiap giliran. Perhatikan stok: menu yang habis tidak bisa dijual.';
+  label='Layani pelanggan 1 jam';detail='Catat penjualan dan kejadian selama jam ini.';$('phaseBtn').disabled=true;$('sleepBtn').disabled=true;$('stayUpBtn').disabled=true;
+ }else if(p==='after'){
+  title='🌌 WARKOP TUTUP';text='Operasional hari ini selesai. Lihat hasil penjualan, cek stok, dan tentukan kapan kamu tidur.';
+  label='Lanjut ke malam';detail='Waktu normal tidur adalah pukul 01.00.';$('phaseBtn').disabled=true;$('sleepBtn').disabled=false;$('stayUpBtn').disabled=false;
+ }else if(p==='night'){
+  title='🌙 MALAM — WAKTU ISTIRAHAT';text=game.nightHour>1?'Kamu masih begadang. Jika tidur lewat pukul 01.00, kuliah besok akan terlambat.':'Sudah pukul 01.00. Tidur sekarang agar tidak terlambat kuliah.';
+  label='Tidur & mulai hari berikutnya';detail='Tidur sekarang untuk memulihkan energi.';$('phaseBtn').disabled=true;$('sleepBtn').disabled=false;$('stayUpBtn').disabled=game.nightHour>=6;
+ }
+ $('phaseTitle').textContent=title;$('phaseText').textContent=text;$('phaseBtn').querySelector('strong').textContent=label;$('phaseBtn').querySelector('small').textContent=detail;
+ $('stayUpBtn').querySelector('small').textContent='Jam tidur: '+String(game.nightHour).padStart(2,'0')+'.00. Kuliah besok bisa terlambat.';
+}
+function phaseAction(){
+ if(game.phase==='morning'){
+  if(isWeekend()){
+   game.sleepLate=false;game.phase='ready';addLog('🌤️','Hari libur! Kamu punya waktu sampai warkop buka pukul 15.00.');
+  }else{
+   game.phase='class';
+   if(game.sleepLate){game.lateClass=true;game.academic=cap(game.academic-4);game.mood=cap(game.mood-5);addLog('⏰','Kamu terlambat masuk kuliah karena tidur terlalu larut. Akademik menurun.');}
+   else{game.lateClass=false;game.academic=cap(game.academic+3);game.mood=cap(game.mood+2);addLog('🎓','Kamu mengikuti kuliah dengan baik. Akademik meningkat.');}
+   game.sleepLate=false;
+   game.energy=cap(game.energy-8);
+   game.phase='ready';
+  }
+ }else if(game.phase==='ready'){
+  game.phase='shift';game.shiftOpen=true;game.shiftHour=openHour();game.shiftCustomers=0;game.shiftRevenue=0;game.shiftProfit=0;
+  addLog('🏮',`Warkop mulai buka pukul ${openHour()}. Semoga ramai!`);
+ }else if(game.phase==='after'){
+  game.phase='night';game.nightHour=1;
+ }
+ save();render();
+}
+function stayUp(){
+ if(game.phase==='night'||game.phase==='after'||game.phase==='ready'){
+  if(game.phase==='after')game.phase='night';
+  if(game.nightHour>=6){showModal('🥱','Sudah terlalu larut','Tubuhmu butuh istirahat. Tidur sekarang.');return;}
+  game.nightHour++;game.energy=cap(game.energy-5);game.mood=cap(game.mood-2);
+  addLog('☕',`Kamu begadang sampai pukul ${String(game.nightHour).padStart(2,'0')}.00.`);
+  save();render();
+ }
+}
+function sleepNow(){
+ if(game.phase==='shift'){return;}
+ if(game.phase==='morning'||game.phase==='ready'){
+  showModal('🌙','Tidur lebih awal?','Kamu akan melewatkan jadwal hari ini. Tetap tidur dan lanjut ke hari berikutnya?',[
+   {label:'Tetap tidur',action:()=>advanceDay(true)}, {label:'Batalkan',action:closeModal}
+  ]);return;
+ }
+ advanceDay(false);
+}
+function advanceDay(skipped){
+ closeModal();
+ const late=game.nightHour>1;
+ game.sleepLate=late;
+ game.day++;game.phase='morning';game.nightHour=1;game.attendedClass=false;game.lateClass=false;game.shiftOpen=false;
+ game.energy=cap(game.energy+ (skipped?30:55));game.mood=cap(game.mood+5);game.health=cap(game.health+(game.energy>40?2:0));
+ game.weather=rollWeather();
+ if(skipped)addLog('🛌','Kamu memilih tidur dan melewatkan kegiatan hari sebelumnya.');
+ if(late)addLog('⏰','Catatan: tidur lewat pukul 01.00 membuatmu berisiko terlambat kuliah.');
+ const oldDebts=game.receivable;
+ if(oldDebts>0&&Math.random()<.38){const paid=Math.min(oldDebts,Math.floor(oldDebts*(.35+Math.random()*.35)));game.receivable-=paid;game.cash+=paid;addLog('💸',`Pelanggan lama membayar utang ${fmt(paid)}.`);}
+ if(game.day%7===0)addLog('🏷️','Diskon belanja mingguan 10% aktif hari ini. Harga jual menu tetap.');
+ if(game.day===15&&!game.storyFlags.includes('mid')){game.storyFlags.push('mid');showModal('📚','Pertengahan bulan','Dosen mengingatkan tenggat pembayaran UKT semakin dekat. Sisihkan sebagian keuntungan warkop.');}
+ if(game.day===30&&!game.tuitionPaid&&!game.storyFlags.includes('deadline')){game.storyFlags.push('deadline');showModal('⚠️','Tenggat UKT','Tenggat UKT tiba. Kamu belum melunasi biaya semester. Terus berjuang dan kumpulkan uang; kampus memberi masa tenggang.');}
+ game.weather=rollWeather();save();render();
+}
+function rollWeather(){const r=Math.random();return r<.56?'cerah':r<.78?'mendung':'hujan';}
+
+// =====================================================
+// 3. INVENTORI DAN BELANJA BAHAN
+// =====================================================
+function stockCost(menu,qty){const discount=game.day%7===0?.9:1;return Math.ceil(menu.cost*qty*discount);}
+function buyStock(id){
+ if(game.phase==='shift'){showModal('🛒','Warkop sedang buka','Belanja stok dilakukan sebelum atau setelah shift.');return;}
+ const menu=MENU.find(m=>m.id===id);if(!menu||menu.level>game.level)return;
+ const qty=10,total=stockCost(menu,qty);
+ if(game.cash<total){showModal('💸','Uang belanja kurang',`Butuh ${fmt(total)} untuk membeli 10 porsi ${menu.name}.`);return;}
+ game.cash-=total;game.stock[id]=(game.stock[id]||0)+qty;
+ addLog('🛒',`Belanja ${qty} stok ${menu.name} seharga ${fmt(total)}${game.day%7===0?' (diskon 10%)':''}.`);
+ save();render();
+}
+function buyAllStock(){
+ if(game.phase==='shift')return;
+ const unlocked=MENU.filter(m=>m.level<=game.level);
+ const total=unlocked.reduce((sum,m)=>sum+stockCost(m,10),0);
+ if(game.cash<total){showModal('💸','Modal belum cukup',`Belanja 10 stok untuk semua menu membutuhkan ${fmt(total)}.`);return;}
+ unlocked.forEach(m=>game.stock[m.id]=(game.stock[m.id]||0)+10);
+ game.cash-=total;addLog('🛒',`Kamu mengisi ulang semua bahan untuk ${unlocked.length} menu. Total belanja ${fmt(total)}.`);save();render();
+}
+function upgradeShop(){
+ if(game.level>=8)return;
+ const target=game.level+1,cost=UPGRADE_COST[target];
+ if(game.cash<cost){showModal('🔧','Uang belum cukup',`Upgrade ke level ${target} membutuhkan ${fmt(cost)}.`);return;}
+ showModal('🔧',`Upgrade Warkop ke Level ${target}?`,`Biaya ${fmt(cost)}. Upgrade membuka menu baru: ${MENU.find(m=>m.level===target).name}.`,[
+  {label:'Upgrade sekarang',action:()=>{game.cash-=cost;game.level=target;const newMenu=MENU.find(m=>m.level===target);game.stock[newMenu.id]=10;addLog('⭐',`Warkop naik ke Level ${target}! Menu baru: ${newMenu.name}. Kamu mendapat 10 stok awal.`);save();render();closeModal();}},
+  {label:'Nanti saja',action:closeModal}
+ ]);
+}
+
+// =====================================================
+// 4. SIMULASI PENJUALAN PER JAM DAN CUACA
+// =====================================================
+function availableMenus(){return MENU.filter(m=>m.level<=game.level&&(game.stock[m.id]||0)>0);}
+function randomItem(list){return list[Math.floor(Math.random()*list.length)];}
+function serveOneHour(){
+ if(game.phase!=='shift')return;
+ const weather=weatherInfo[game.weather];
+ const baseCustomers=2+Math.floor(Math.random()*5);
+ const customers=Math.max(0,Math.round(baseCustomers*weather.customers));
+ let served=0,hourRevenue=0,hourCost=0;
+ for(let i=0;i<customers;i++){
+  const available=availableMenus();if(!available.length)break;
+  const basket=game.weather==='hujan'?(Math.random()<.48?2:1):(Math.random()<.18?2:1);
+  let ordered=0;
+  for(let j=0;j<basket;j++){
+   const menu=randomItem(availableMenus());if(!menu)break;
+   game.stock[menu.id]--;
+   hourRevenue+=menu.price;hourCost+=menu.cost;ordered++;
+  }
+  if(ordered)served++;
+ }
+ // Hujan: lebih sedikit pelanggan, tetapi rata-rata transaksi lebih besar.
+ if(game.weather==='hujan')hourRevenue=Math.round(hourRevenue*1.03);
+ game.shiftCustomers+=served;game.totalCustomers+=served;game.shiftRevenue+=hourRevenue;game.totalRevenue+=hourRevenue;
+ game.shiftProfit+=hourRevenue-hourCost;game.cash+=hourRevenue;
+ game.energy=cap(game.energy-3);game.mood=cap(game.mood+(served>3?2:-1));
+ addLog('🧾',`${String(game.shiftHour).padStart(2,'0')}.00–${String(game.shiftHour+1).padStart(2,'0')}.00: ${served} pelanggan, omzet ${fmt(hourRevenue)}.`);
+ game.shiftHour++;
+ if(hourRevenue>0&&Math.random()<.12){const tip=5000+Math.floor(Math.random()*16000);game.cash+=tip;addLog('🎁',`Pelanggan puas memberi tip ${fmt(tip)}!`);}
+ if(game.shiftHour<24&&served>0&&Math.random()<.07){customerDebtEvent();}
+ else if(game.shiftHour<24&&Math.random()<.055){extortionEvent();}
+ if(!availableMenus().length){addLog('📦','Semua stok menu habis! Warkop tidak bisa melayani pesanan berikutnya sampai belanja ulang.');}
+ if(game.shiftHour>=24){closeShift();}
+ save();render();
+}
+function closeShift(){
+ game.phase='after';game.shiftOpen=false;
+ addLog('🌙',`Warkop tutup. Total pelanggan ${game.shiftCustomers}, omzet ${fmt(game.shiftRevenue)}, perkiraan laba kotor ${fmt(game.shiftProfit)}.`);
+ $('shiftReport').textContent=`Laporan shift: ${game.shiftCustomers} pelanggan • omzet ${fmt(game.shiftRevenue)} • laba kotor sebelum biaya lain ${fmt(game.shiftProfit)}.`;
+ showModal('📊','Shift selesai!',`Malam ini kamu melayani ${game.shiftCustomers} pelanggan. Omzet ${fmt(game.shiftRevenue)} dan perkiraan laba kotor ${fmt(game.shiftProfit)}.`,[{label:'Lihat hasil',action:closeModal}]);
+}
+function customerDebtEvent(){
+ const menu=randomItem(availableMenus());
+ if(!menu)return;
+ showModal('📒','Pelanggan ingin berutang',`Seorang pelanggan memesan ${menu.name} seharga ${fmt(menu.price)}, tetapi uangnya tertinggal. Izinkan dia berutang?`,[
+  {label:'Izinkan berutang',action:()=>{game.stock[menu.id]=Math.max(0,(game.stock[menu.id]||0)-1);game.receivable+=menu.price;addLog('📒',`Kamu mengizinkan pelanggan berutang ${fmt(menu.price)} untuk ${menu.name}.`);save();render();closeModal();}},
+  {label:'Maaf, harus bayar tunai',action:()=>{game.mood=cap(game.mood-1);addLog('🙅','Kamu menolak permintaan utang dengan sopan.');save();render();closeModal();}}
+ ]);
+}
+
+function extortionEvent(){
+ showModal('🧍','Jatah preman', 'Dua orang datang meminta uang keamanan. Apa yang akan kamu lakukan?',[
+  {label:'Bayar Rp25.000',action:()=>{game.cash=Math.max(0,game.cash-25000);addLog('⚠️','Kamu membayar jatah preman Rp25.000 agar warkop tetap aman.');save();render();closeModal();}},
+  {label:'Tolak',action:()=>{if(Math.random()<.55){const loss=15000+Math.floor(Math.random()*20000);game.cash=Math.max(0,game.cash-loss);addLog('💢',`Mereka mengganggu warkop. Kamu rugi ${fmt(loss)}.`);}else{game.mood=cap(game.mood+3);addLog('💪','Kamu menolak dengan tegas. Mereka pergi tanpa membuat masalah.');}save();render();closeModal();}}
+ ]);
+}
+
+// =====================================================
+// 5. TABUNGAN UKT, EVENT, MUSIK DAN MODAL
+// =====================================================
+function depositTuition(){
+ const amount=Math.min(50000,game.cash);
+ if(amount<=0){showModal('🏦','Belum ada uang','Kamu belum punya uang tunai untuk disisihkan.');return;}
+ game.cash-=amount;game.tuitionSaved+=amount;
+ addLog('🎓',`Kamu menyisihkan ${fmt(amount)} untuk UKT.`);
+ if(game.tuitionSaved>=game.tuitionTarget&&!game.tuitionPaid){game.tuitionPaid=true;game.tuitionSaved-=game.tuitionTarget;addLog('🎉','UKT semester berhasil dilunasi!');showModal('🎓','UKT LUNAS!',`Selamat ${game.name}! Kamu berhasil membayar UKT dari hasil kerja keras warkop.`);}
+ save();render();
+}
+function rollWeather(){const r=Math.random();return r<.56?'cerah':r<.78?'mendung':'hujan';}
+function showModal(icon,title,text,buttons){
+ $('modalIcon').textContent=icon;$('modalTitle').textContent=title;$('modalText').textContent=text;
+ const choices=$('modalChoices');choices.replaceChildren();
+ (buttons||[{label:'Mengerti',action:closeModal}]).forEach(item=>{const b=document.createElement('button');b.className='choice'+(item.danger?' danger':'');b.textContent=item.label;b.addEventListener('click',item.action);choices.append(b);});
+ $('modalBg').hidden=false;
+}
+function closeModal(){$('modalBg').hidden=true;}
+
+// Simple original piano-like melody generated by Web Audio API.
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,659.25,783.99,987.77,783.99,698.46,880,1046.5,880];
+function note(freq,dur=.3,vol=.045,start){if(!audio||!master)return;const t=start??audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);}
+function tickMusic(){if(!musicOn||!audio)return;note(melody[musicIndex%melody.length],.32,.05);musicIndex++;}
+async function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);master.gain.setTargetAtTime(0,audio.currentTime,.05);$('musicBtn').textContent='♫ MUSIK OFF';return;}const AC=window.AudioContext||window.webkitAudioContext;if(!audio){if(!AC){showModal('🔇','Audio tidak didukung','Browser tidak mendukung musik.');return;}audio=new AC();master=audio.createGain();master.gain.value=.1;master.connect(audio.destination);}await audio.resume();master.gain.setTargetAtTime(.1,audio.currentTime,.08);musicOn=true;$('musicBtn').textContent='♫ MUSIK ON';tickMusic();musicTimer=setInterval(tickMusic,420);}
+$('musicBtn').addEventListener('click',toggleMusic);
+
+// =====================================================
+// 6. PROFILE, SHARE, BUTTONS, INITIAL STATE
+// =====================================================
+function openProfile(){
+ $('nameInput').value=game.name||'';$('genderInput').value=game.gender||'male';
+ selectedAvatar=game.avatar||'🧑🏻';renderAvatarPicks();$('setupTitle').textContent=game.profileCreated?'Edit karakter':'Warkop Kampus Simulator';$('setupDesc').textContent=game.profileCreated?'Ubah nama, gender, atau avatar. Progress permainan tetap tersimpan.':'Kamu mahasiswa yang harus membiayai kuliah sendiri. Kelola warkop kecil di malam hari dan kejar target UKT.';$('saveProfile').textContent=game.profileCreated?'SIMPAN PERUBAHAN':'MULAI CERITA';$('setupBg').hidden=false;
+}
+function renderAvatarPicks(){const g=$('genderInput').value;const list=g==='male'?['🧑🏻','👨🏻','🧑🏽','👨🏽','🧑🏿']:g==='female'?['👩🏻','👩🏼','👩🏽','👩🏾','👩🏿']:['🧑🏻','🧑🏼','🧑🏽','🧑🏾','🧑🏿'];if(!list.includes(selectedAvatar))selectedAvatar=list[0];const el=$('avatarPicks');el.replaceChildren();list.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='avatarpick'+(a===selectedAvatar?' selected':'');b.textContent=a;b.addEventListener('click',()=>{selectedAvatar=a;renderAvatarPicks();});el.append(b);});}
+$('genderInput').addEventListener('change',()=>{selectedAvatar='';renderAvatarPicks();});
+$('profileBtn').addEventListener('click',openProfile);
+$('saveProfile').addEventListener('click',()=>{const name=$('nameInput').value.trim().replace(/\s+/g,' ').slice(0,18);if(!name){$('setupError').textContent='Nama karakter harus diisi.';return;}game.name=name;game.gender=$('genderInput').value;game.avatar=selectedAvatar;game.profileCreated=true;addLog('🎓',`Perjalanan ${name} sebagai mahasiswa sekaligus penjaga warkop dimulai.`);$('setupBg').hidden=true;save();render();});
+$('phaseBtn').addEventListener('click',phaseAction);$('sleepBtn').addEventListener('click',sleepNow);$('stayUpBtn').addEventListener('click',stayUp);$('shiftBtn').addEventListener('click',()=>{if(game.phase==='shift')serveOneHour();else if(game.phase==='ready')phaseAction();else if(game.phase==='after'){game.phase='night';game.nightHour=1;save();render();}});
+$('buyStockBtn').addEventListener('click',buyAllStock);$('upgradeBtn').addEventListener('click',upgradeShop);$('tuitionBtn').addEventListener('click',depositTuition);
+$('shareBtn').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'Warkop Kampus Simulator',text:'Yuk kelola warkop sambil kuliah!',url:location.href});else{await navigator.clipboard.writeText(location.href);showModal('🔗','Link disalin','Bagikan link game ke temanmu.');}}catch(e){if(e.name!=='AbortError')showModal('🔗','Bagikan game','Salin alamat game dari browser.');}});
+
+function init(){
+ if(!game.weather)game.weather=rollWeather();
+ if(!game.profileCreated){$('setupBg').hidden=false;renderAvatarPicks();}
+ if(game.phase==='shift'&&game.shiftHour>=24)closeShift();
+ if(game.phase==='ready'&&game.shiftHour===0)game.shiftHour=openHour();
+ if(game.phase==='after')$('shiftReport').textContent=`Laporan terakhir: ${game.shiftCustomers} pelanggan • omzet ${fmt(game.shiftRevenue)} • laba kotor ${fmt(game.shiftProfit)}.`;
+ save();render();
+}
+init();
+})();
+</script>
+</body>
+</html>
